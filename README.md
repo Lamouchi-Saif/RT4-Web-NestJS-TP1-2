@@ -391,8 +391,8 @@ Authorization: Bearer <access_token>
 - [✅] Ajouter la colonne `userId` à `TodoEntity`
 - [✅] Le contrôleur transmet `req.userId` à `add`, `update` et `delete`
 - [✅] `deleteTodo` : seul le créateur peut supprimer (`403` sinon)
-- [ ] `addTodo` : enregistrer le `userId` du créateur dans le service
-- [ ] `updateTodo` : seul le créateur peut modifier (`403` sinon)
+- [✅] `addTodo` : enregistrer le `userId` du créateur dans le service
+- [✅] `updateTodo` : seul le créateur peut modifier (`403` sinon)
 
 ### 2. Gestionnaire de CVs (modules, contrôleurs, services, entités, relations)
 
@@ -407,34 +407,34 @@ Authorization: Bearer <access_token>
 - [✅] Factorisation : `CrudService` générique + `paginate` + `PaginationDto` réutilisés
 - [✅] Gestion des relations inexistantes (`404`) sans persistance partielle
 - [✅] Tests e2e CRUD CV / Skills (HTTP + TypeORM)
-- [ ] Contrôleur `User` (si nécessaire pour l'inscription)
+- [✅] Contrôleur `User` (si nécessaire pour l'inscription)
 
 ### 3. Seed de la base de données
 
-- [ ] Installer `@ngneat/falso` pour générer des données fictives
-- [ ] Vérifier que tous les imports du projet sont **relatifs** (✅ déjà le cas, à revalider)
-- [ ] Créer une application **standalone** (`NestFactory.createApplicationContext`)
-- [ ] Seeder Users, Skills et CVs (avec leurs relations)
-- [ ] Ajouter le script `seed:cvs` dans `package.json`
+- [✅] Installer `@ngneat/falso` pour générer des données fictives
+- [✅] Vérifier que tous les imports du projet sont **relatifs** (✅ déjà le cas, à revalider)
+- [✅] Créer une application **standalone** (`NestFactory.createApplicationContext`)
+- [✅] Seeder Users, Skills et CVs (avec leurs relations)
+- [✅] Ajouter le script `seed:cvs` dans `package.json`
 
 ### 4. Authentification (branche `auth` à créer depuis `master`)
 
-- [ ] Créer la branche `auth` à partir de `master`
-- [ ] Désactiver le middleware d'authentification simulée
-- [ ] Créer l'`AuthModule`
-- [ ] Mettre à jour `UserEntity` : `username` (unique), `password`, `email` (unique), `role`
-- [ ] Inscription (hachage du mot de passe avec `bcrypt` + salt) et DTO
-- [ ] Login et DTO (`401` si identifiants invalides)
-- [ ] Mettre en place **Passport** (`PassportModule`, `JwtModule`, `JwtStrategy`)
-- [ ] Login : générer et renvoyer le JWT (vérification sur [jwt.io](https://jwt.io/))
+- [✅] Créer la branche `auth` à partir de `master`
+- [✅] Désactiver le middleware d'authentification simulée
+- [✅] Créer l'`AuthModule`
+- [✅] Mettre à jour `UserEntity` : `username` (unique), `password`, `email` (unique), `role`
+- [✅] Inscription (hachage du mot de passe avec `bcrypt` + salt) et DTO
+- [✅] Login et DTO (`401` si identifiants invalides)
+- [✅] Mettre en place **Passport** (`PassportModule`, `JwtModule`, `JwtStrategy`)
+- [✅] Login : générer et renvoyer le JWT (vérification sur [jwt.io](https://jwt.io/))
 
 ### 5. Autorisation et propriété des CVs
 
-- [ ] Affecter le user connecté comme propriétaire du CV (décorateur `@User()` via `createParamDecorator`)
-- [ ] Un user ne voit / modifie / supprime que **ses** CVs
-- [ ] Protéger les routes réservées aux utilisateurs connectés (`AuthGuard('jwt')`) et les tester
-- [ ] Créer un **Guard Admin** (basé sur les rôles via `Reflector` / `@SetMetadata`, extensible : de nouveaux rôles peuvent être ajoutés à tout moment)
-- [ ] Admin : récupère **tous** les CVs ; user : uniquement les siens
+- [✅] Affecter le user connecté comme propriétaire du CV (décorateur `@User()` via `createParamDecorator`)
+- [✅] Un user ne voit / modifie / supprime que **ses** CVs
+- [✅] Protéger les routes réservées aux utilisateurs connectés (`AuthGuard('jwt')`) et les tester
+- [✅] Créer un **Guard Admin** (basé sur les rôles via `Reflector` / `@SetMetadata`, extensible : de nouveaux rôles peuvent être ajoutés à tout moment)
+- [✅] Admin : récupère **tous** les CVs ; user : uniquement les siens
 
 ---
 
